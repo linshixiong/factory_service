@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Factory Daemon</string>
+    <string name="maintenance_mode_active">Maintenance Mode Running</string>
+    <string name="maintenance_mode_inactive">Maintenance Mode</string>
+    <string name="btn_fail">失败</string>
+    <string name="btn_pass">通过</string>
+    <string name="btn_exit">退出</string>
+    <string name="btn_auto">自动测试</string>
+
+    <string name="wifi_mac_address">"Mac地址："</string>
+    <string name="wifi_freq_support">"支持频率："</string>
+    <string name="wifi_curr_connect_title">"当前连接："</string>
+    <string name="wifi_current_connect" translatable="false">"%s  [%s]"</string>
+    <string name="wifi_test_target">"测试目标："</string>
+    <string name="wifi_target_info" translatable="false">"%s [%d]"</string>
+    <string name="wifi_scan_num">"附近热点：%d"</string>
+    <string name="wifi_target" formatted="false">"期望目标\n名称：%s\n信号：%ddBm"</string>
+    <string name="info_none">无</string>
+
+</resources>

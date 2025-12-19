@@ -1,0 +1,6 @@
+<resources>
+    <usb-accessory>
+        <vendor-id>0x05C6</vendor-id>
+        <product-id>0x901D</product-id>
+    </usb-accessory>
+</resources>

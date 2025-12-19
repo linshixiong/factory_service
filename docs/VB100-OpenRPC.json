@@ -1,0 +1,713 @@
+{
+    "$schema": "https://github.com/open-rpc/meta-schema/releases/download/1.14.9/open-rpc-meta-schema.json",
+    "openrpc": "1.3.2",
+    "info": {
+        "title": "Verifone Biometric Module Maintenance Mode",
+        "description": "Maintenance mode provides the ability to configure the Victa Biometric Module (VB100), trigger key loading and software updates, and perform diagnostic actions",
+        "version": "0.0.0"
+    },
+
+    "methods": [
+        {
+            "name": "biom_BTListPaired",
+            "summary": "List all hansdets in VB100s's Bluetooth pairing database",
+            "params": [],
+            "result": {
+                "name": "devices",
+                "schema": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": [ "mac" ],
+                        "properties": {
+                            "mac": {
+                                "$ref": "#/components/schemas/MACAddress48"
+                            },
+                            "when": {
+                                "type": "string",
+                                "description": "Time and date of pairing",
+                                "format": "date-time"
+                            },
+                            "details": {
+                                "type": "string",
+                                "description": "Bluetooth device name, etc."
+                            }
+                        }
+                    }
+                }
+            }
+        },
+
+        {
+            "name": "biom_BTUnpairAll",
+            "summary": "Request VB100 to unpair Bluetooth from all terminals",
+            "params": [],
+            "result": { "$ref": "#/components/contentDescriptors/Success" },
+
+            "examples": [
+                {
+                    "name": "BTUnpairFromAll",
+                    "summary": "Instruct VB100 to unpair from all terminals",
+                    "params": [
+                        {
+                            "name": "BTUnpairFromAllRequest",
+                            "value": {}
+                        }
+                    ],
+                    "result": {
+                        "name": "BTUnpairFromAllResponse",
+                        "value": { "success": true }
+                    }
+                }
+            ]
+        },
+
+        {
+            "name": "biom_BTUnpairOne",
+            "summary": "Request VB100 to unpair from a terminal specified by terminal's Bluetooth address",
+            "description": "This command may be used to remove a single handset terminal from a VB100's pairing list.\nIf multiple handsets need to be unpaired, this command must be issued multiple times.\nIf all handsets known to a VB100 are to be unpaired, consider using `bt_unpair_all` instead.\nHandsets are identified using their Bluetooth MAC addresses.",
+            "params": [
+                {
+                    "name": "btaddr",
+                    "summary": "Bluetooth address.",
+                    "required": true,
+                    "schema": { "$ref": "#/components/schemas/MACAddress48" }
+                }
+            ],
+            "result": { "$ref": "#/components/contentDescriptors/Success" },
+
+            "examples": [
+                {
+                    "name": "BTUnpairFromDevice",
+                    "summary": "Instruct VB100 to unpair from terminal with BT Addr 01:23:45:67:AB:CD",
+                    "params": [
+                        {
+                            "name": "BTUnpairFromDeviceRequest",
+                            "value": {
+                                "btaddr": "01:23:45:67:AB:CD"
+                            }
+                        }
+                    ],
+                    "result": {
+                        "name": "BTUnpairFromDeviceResponse",
+                        "value": { "success": true }
+                    }
+                }
+            ]
+        },
+
+        {
+            "name": "biom_DiagTransferLogs",
+            "summary": "Instruct VB100 to output a log dump to a connected device",
+            "description": "The name of the file generated on the USB mass storage device should contain the VB100 serial number and the date and time that the dump was started.  Only a single file should be generated per dump command, which may be an archive format if required (.zip, .tgz, etc.)",
+            "params": [
+                {
+                    "name": "dest",
+                    "summary": "Optional specifier of device where logs will be sent.",
+                    "required": false,
+                    "schema": {
+                        "type": "string",
+                        "enum": [ "usbms", "/* TODO */" ]
+                    }
+                }
+            ],
+            "result": { "$ref": "#/components/contentDescriptors/Success" },
+
+            "examples": [
+                {
+                    "name": "DumpLogsToUSB",
+                    "summary": "Instruct VB100 to output a log dump to a connected USB mass storage device",
+                    "params": [
+                        {
+                           "name": "DumpLogsToUSBRequest",
+                            "value" : { "dest": "usbms" }
+                        }
+                    ],
+                    "result": {
+                        "name": "DumpLogsToUSBResponse",
+                        "value": { "success": true }
+                    }
+                }
+            ]
+        },
+
+        {
+            "name": "biom_NetGetInterfaceDetails",
+            "summary": "Retrieve details of network interfaces",
+            "params": [
+                {
+                    "name": "if",
+                    "summary": "Optional specifier to list interfaces whose details should be queried.  If omitted, all interfaces will be included.",
+                    "required": false,
+                    "schema": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            ],
+            "result": {
+                "name": "if",
+                "summary": "Network interface detailss",
+                "required": true,
+                "schema": {
+                    "type": "array",
+                    "description": "Networking devices",
+                    "items": {
+                        "$ref": "#/components/schemas/NetInterface"
+                    }
+                }
+            },
+
+            "examples": [
+                {
+                    "name": "BiomGetStatus",
+                    "summary": "Query VB100 status",
+                    "params": [
+                        {
+                            "name": "BiomGetStatusRequest",
+                            "value": {}
+                        }
+                    ],
+                    "result": {
+                        "name": "BiomGetStatusResponse",
+                        "value": {
+                            "if": [
+                                {
+                                    "name": "eth0",
+                                    "type": "eth",
+                                    "linkUp": true,
+                                    "ipv4": {
+                                        "ipaddr": "192.168.1.35",
+                                        "gwaddr": "192.168.1.254",
+                                        "netmask": "255.25.255.0",
+                                        "dns1": "192.168.1.254"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+
+        {
+            "name": "biom_NetSetInterfaceDetails",
+            "summary": "Set operational state, IP address and associated details for a network interface",
+            "params": [
+                {
+                    "name": "if",
+                    "summary": "Network interface details to be set.",
+                    "description": "The network `name` will be attempted to be set in the state described in the object.  In particular if `linkUp` is `true`, the network will be started using the addressing information provided; if `false`, the interface will be stopped.",
+                    "required": true,
+                    "schema": { "$ref": "#/components/schemas/NetInterface" }
+                }
+            ],
+
+            "result": { "$ref": "#/components/contentDescriptors/Success"}
+        },
+
+        {
+            "name": "biom_SysGetInfoHW",
+            "summary": "Retrieve details of a VB100's hardware provisioning",
+            "params": [],
+
+            "result": {
+                "name": "hardware",
+                "summary": "Hardware provisioning details and their contents",
+                "required": true,
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                        "model": {
+                            "type": "string",
+                            "description": "Device model string"
+                        },
+                        "pn": {
+                            "type": "string",
+                            "description": "Device part number"
+                        },
+                        "rev": {
+                            "type": "string",
+                            "description": "Device hardware revision"
+                        },
+                        "lot": {
+                            "type": "string",
+                            "description": "Device manufactring lot number"
+                        },
+                        "sn": {
+                            "type": "string",
+                            "description": "Device serial number"
+                        },
+                        "btmacaddr": {
+                            "$ref": "#/components/schemas/MACAddress48",
+                            "description": "Bluetooth MAC address"
+                        },
+                        "wifimacaddr": {
+                            "$ref": "#/components/schemas/MACAddress48",
+                            "description": "WiFi MAC address"
+                        },
+                        "ethmacaddr": {
+                            "$ref": "#/components/schemas/MACAddress48",
+                            "description": "Wired Ethernet MAC address"
+                        }
+                    }
+                }
+            },
+
+            "examples": [
+                {
+                    "name": "BiomGetHwInfo",
+                    "summary": "Query the hardware provisioning information on a VB100",
+                    "params": [
+                        {
+                            "name": "BiomGetHwInfoRequest",
+                            "value": {}
+                        }
+                    ],
+                    "result": {
+                        "name": "BiomGetHwInfoResponse",
+                        "value": {
+                            "hardware": {
+                                "model": "VB100",
+                                "pn": "xxxxx",
+                                "sn": "765-432-981",
+                                "btmacaddr": "01:23:45:67:AB:CD",
+                                "ethmacaddr": "67:AB:CD:01:23:45"
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+
+        {
+            "name": "biom_SysGetInfoSW",
+            "summary": "Retrieve details of a VB100's software stack",
+            "params": [
+                {
+                    "name": "query",
+                    "summary": "Software components to be queried (optional).  If empty or unspecified, all components' details will be returned.  A query of `type=...` may be used to limit to specific component types (APK, System, Configuration).  Wildcards may be supported.",
+                    "required": false,
+                    "schema": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            ],
+            "result": {
+                "name": "components",
+                "summary": "Array of software components and their versions",
+                "required": true,
+                "schema": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "description": "Name of software component"
+                            },
+                            "type": {
+                                "type": "string",
+                                "description": "Type of software component",
+                                "enum": [ "apk", "sys", "cfg" ]
+                            },
+                            "version": {
+                                "type": "string",
+                                "description": "Version of software component"
+                            }
+                        },
+                        "required": [ "name", "version" ]
+                    }
+                }
+            },
+
+            "examples": [
+                {
+                    "name": "BiomGetKernelVersion",
+                    "summary": "Query the Linux kernel version on a VB100",
+                    "params": [
+                        {
+                            "name": "BiomGetKernelVersionRequest",
+                            "value": {
+                                "query": [ "kernel" ]
+                            }
+                        }
+                    ],
+                    "result": {
+                        "name": "BiomGetKernelVersionResponse",
+                        "value": {
+                            "software": [
+                                {
+                                    "name": "kernel",
+                                    "type": "sys",
+                                    "version": "6.1.32"
+                                }
+                            ]
+                        }
+                    }
+                },
+
+                {
+                    "name": "BiomGetAPKVersions",
+                    "summary": "Query the versions of all APKs",
+                    "params": [
+                        {
+                            "name": "BiomGetAPKVersionsRequest",
+                            "value": {
+                                "query": [ "type=apk" ]
+                            }
+                        }
+                    ],
+                    "result": {
+                        "name": "BiomGetAPKVersionsResponse",
+                        "value": {
+                            "software": [
+                                {
+                                    "name": "MyApp",
+                                    "type": "apk",
+                                    "version": "0.1.2"
+                                },
+                                {
+                                    "name": "OtherApp",
+                                    "type": "apk",
+                                    "version": "1.4.0"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+
+        {
+            "name": "biom_SysReboot",
+            "summary": "Instruct the module to restart.",
+            "description": "",
+            "params": [],
+            "result": { "$ref": "#/components/contentDescriptors/Success" },
+            "examples": [
+                {
+                    "name": "Reboot",
+                    "summary": "Reboot the module",
+                    "params": [],
+                    "result": {
+                        "name": "RebootResponse",
+                        "value": { "success": true }
+                    }
+                }
+            ]
+        },
+
+        {
+            "name": "biom_USBGetGadgetMode",
+            "summary": "Return the gadget mode of a USB peripheral port.",
+            "description": "",
+            "params": [
+                {"$ref": "#/components/contentDescriptors/USBGadget" },
+                {
+                    "name": "port",
+                    "summary": "USB port.",
+                    "description": "Required only if multiple dual-role USB ports are available on the module",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "result": { "$ref": "#/components/contentDescriptors/Success" },
+            "examples": [
+                {
+                    "name": "USBGadgetSetToEth",
+                    "summary": "Set the only USB port to ECM netowrk gadget mode",
+                    "params": [
+                        {
+                            "name": "USBGadgetSetToEthRequest",
+                            "value": { "gadget": "eth" }
+                        }
+                    ],
+                    "result": {
+                        "name": "USBGadgetSetToEthResponse",
+                        "value": { "success": true }
+                    }
+                }
+            ]
+        },
+
+        {
+            "name": "biom_USBGetRole",
+            "summary": "Return the role of a USB port.",
+            "description": "",
+            "params": [
+                {
+                    "name": "port",
+                    "summary": "USB port.",
+                    "description": "Required only if multiple dual-role USB ports are available on the module",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "result": {
+                "name": "role",
+                "summary": "USB role, `host` or `peripheral`",
+                "required": true,
+                "schema": {
+                    "type": "string",
+                    "enum": [ "host", "peripheral" ]
+                }
+            },
+            "examples": []
+        },
+
+        {
+            "name": "biom_USBSetGadgetMode",
+            "summary": "Set the gadget mode of a USB peripheral port.",
+            "description": "Becomes effective only when the port is in `peripheral` role.",
+            "params": [
+                {
+                    "$ref": "#/components/contentDescriptors/USBGadget"
+                },
+                {
+                    "name": "port",
+                    "summary": "USB port.",
+                    "description": "Required only if multiple dual-role USB ports are available on the module",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "result": { "$ref": "#/components/contentDescriptors/Success" },
+            "examples": [
+                {
+                    "name": "USBGadgetSetToEth",
+                    "summary": "Set the only USB port to ECM netowrk gadget mode",
+                    "params": [
+                        {
+                            "name": "USBGadgetSetToEthRequest",
+                            "value": { "gadget": "eth" }
+                        }
+                    ],
+                    "result": {
+                        "name": "USBGadgetSetToEthResponse",
+                        "value": { "success": true }
+                    }
+                }
+            ]
+        },
+
+        {
+            "name": "biom_USBSetRole",
+            "summary": "Set the USB role of a USB port.",
+            "description": "",
+            "params": [
+                {
+                    "name": "role",
+                    "summary": "USB role, `host` or `peripheral`",
+                    "required": true,
+                    "schema": {
+                        "type": "string",
+                        "enum": [ "host", "peripheral" ]
+                    }
+                },
+                {
+                    "name": "port",
+                    "summary": "USB port.",
+                    "description": "Required only if multiple dual-role USB ports are available on the module",
+                    "required": false,
+                    "schema": {
+                        "type": "string"
+                    }
+                }
+            ],
+            "result": { "$ref": "#/components/contentDescriptors/Success" },
+            "examples": [
+                {
+                    "name": "USBSetToHost",
+                    "summary": "Set the only USB port to host role",
+                    "params": [
+                        {
+                            "name": "USBSetToHostRequest",
+                            "value": { "role": "host" }
+                        }
+                    ],
+                    "result": {
+                        "name": "USBSetToHostResponse",
+                        "value": { "success": true }
+                    }
+                }
+            ]
+        }
+
+    ],
+
+    "components": {
+
+        "contentDescriptors": {
+            "Empty": {
+                "name": "empty",
+                "summary": "Empty response",
+                "schema": {
+                    "type": "null"
+                }
+            },
+
+            "USBGadget": {
+                "name": "gadget",
+                "summary": "USB gadget mode.",
+                "required": true,
+                "schema": {
+                    "type": "string",
+                        "enum": [ "null", "zero", "eth", "serial", "/* TODO */" ]
+                }
+            },
+
+            "Success": {
+                "name": "success",
+                "summary": "Operation status",
+                "schema": {
+                    "type": "boolean",
+                    "description": "True on success, false otherwise"
+                }
+            }
+        },
+
+        "schemas": {
+
+            "MACAddress48": {
+                "type": "string",
+                "description": "MAC address in the format 11:22:33:44:55:66.",
+                "pattern": "^[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2}){5}$"
+            },
+
+            "IPv4Address": {
+                "type": "string",
+                "description": "IPv4 address in decimal 1.2.3.4 format.",
+                "pattern": "^[0-9]{1,3}(\\.[0-9]{1,3}){3}$"
+            },
+
+            "IPv4Interface": {
+                "type": "object",
+                "properties": {
+                    "dhcp": {
+                        "type": "boolean",
+                        "description": "True if addresses are assigned via DHCP, false if statically assigned"
+                    },
+                    "ipaddr": {
+                        "$ref": "#/components/schemas/IPv4Address",
+                        "description": "IPv4 address assigned to port"
+                    },
+                    "gwaddr": {
+                        "$ref": "#/components/schemas/IPv4Address",
+                        "description": "IPv4 address of gateway"
+                    },
+                    "netmask": {
+                        "$ref": "#/components/schemas/IPv4Address",
+                        "description": "IPv4 netmask"
+                    },
+                    "dns1": {
+                        "$ref": "#/components/schemas/IPv4Address",
+                        "description": "IPv4 address of primary DNS"
+                    },
+                    "dns2": {
+                        "$ref": "#/components/schemas/IPv4Address",
+                        "description": "IPv4 address of backup DNS"
+                    }
+                }
+            },
+
+            "IPv6Address": {
+                "type": "string",
+                "description": "IPv6 address in hexadecimal 2001::abcd:3:4:5 format.",
+                "pattern": "[0-9a-fA-F]{,4}(:[0-9a-fA-F]{,4}){,7}(%[0-9a-zA-Z]+)?"
+            },
+
+            "IPv6Interface": {
+                "type": "object",
+                "properties": {
+                    "dhcp": {
+                        "type": "boolean",
+                        "description": "True if addresses are assigned via DHCP, false if statically assigned"
+                    },
+                    "glbladdr": {
+                        "$ref": "#/components/schemas/IPv6Address",
+                        "description": "Globally routable IPv6 address"
+                    },
+                    "glblmask": {
+                        "$ref": "#/components/schemas/IPv6Address",
+                        "description": "Globally routable IPv6 address mask"
+                    },
+                    "uniqaddr": {
+                        "$ref": "#/components/schemas/IPv6Address",
+                        "description": "Unicast unique IPv6 address"
+                    },
+                    "uniqmask": {
+                        "$ref": "#/components/schemas/IPv6Address",
+                        "description": "Unicast unique IPv6 address mask"
+                    },
+                    "linkaddr": {
+                        "$ref": "#/components/schemas/IPv6Address",
+                        "description": "Link-local IPv6 address"
+                    },
+                    "linkmask": {
+                        "$ref": "#/components/schemas/IPv6Address",
+                        "description": "Link-local IPv6 address mask"
+                    },
+                    "siteaddr": {
+                        "$ref": "#/components/schemas/IPv6Address",
+                        "description": "Site-local IPv6 address"
+                    },
+                    "sitemask": {
+                        "$ref": "#/components/schemas/IPv6Address",
+                        "description": "Site-local IPv6 address mask"
+                    },
+                    "gwaddr": {
+                        "$ref": "#/components/schemas/IPv6Address",
+                        "description": "IPv6 address of gateway"
+                    },
+                    "dns1": {
+                        "$ref": "#/components/schemas/IPv6Address",
+                        "description": "IPv6 address of primary DNS"
+                    },
+                    "dns2": {
+                        "$ref": "#/components/schemas/IPv6Address",
+                        "description": "IPv6 address of backup DNS"
+                    }
+                }
+            },
+
+            "NetInterface": {
+                "type": "object",
+                "description": "Networking interface details",
+                "required": [ "name", "linkUp"],
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "Name of interface"
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "Type of interface",
+                        "enum": [ "eth", "wifi", "pan", "dun", "usbeth" ]
+                    },
+                    "linkUp": {
+                        "type": "boolean",
+                        "description": "Indicates whether link is established"
+                    },
+                    "ipv4": {
+                        "$ref": "#/components/schemas/IPv4Interface"
+                    },
+                    "ipv6": {
+                        "$ref": "#/components/schemas/IPv6Interface"
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ ***** Copyright © 2015-2020 Shawn.XiaFei *****
+  ~ 联系 QQ：930226956 (请备注您的信息)
+  ~ 联系邮箱：shawn.xiafei@foxmail.com
+  ~ 微信订阅：灰灰的Rom笔记
+  ~ 博客链接：https://www.jianshu.com/u/22310adb59a8
+  ~ 上次修改：2019-09-23 16:26
+  ~ *********** All Rights Reserved. ************
+  -->
+
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/black" android:state_checked="false" />
+    <item android:color="@color/green" android:state_checked="true" />
+</selector>

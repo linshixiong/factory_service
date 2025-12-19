@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2019. All Rights Reserved.
+  ~ 最后修改：2019-08-06 16:09
+  ~ 作者昵称：Shawn.XiaFei
+  ~ 办公邮箱：shawn.xia@emdoor.com
+  ~ 个人邮箱：Shawn.XiaFei@foxmail.com
+  ~ 个人博客：https://www.jianshu.com/u/22310adb59a8
+  ~ 任职单位：深圳市亿道控股有限公司
+  ~ Copyright (c) Emdoor-Group.
+  -->
+
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:padding="4dp">
+
+    <TextView
+        android:id="@+id/ssid"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginEnd="8dp"
+        android:layout_toStartOf="@+id/rssi"
+        android:singleLine="true"
+        android:text="名称"
+        android:textColor="@color/black"
+        android:textSize="@dimen/text_item_wifi" />
+
+    <TextView
+        android:id="@+id/bssid"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/ssid"
+        android:layout_alignParentStart="true"
+        android:layout_marginEnd="8dp"
+        android:layout_toStartOf="@+id/frequency"
+        android:singleLine="true"
+        android:text="地址"
+        android:textSize="@dimen/text_item_wifi" />
+
+    <TextView
+        android:id="@+id/rssi"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:text="信号"
+        android:textSize="@dimen/text_item_wifi" />
+
+    <TextView
+        android:id="@+id/frequency"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rssi"
+        android:layout_alignParentEnd="true"
+        android:singleLine="true"
+        android:text="频率"
+        android:textSize="@dimen/text_item_wifi" />
+</RelativeLayout>

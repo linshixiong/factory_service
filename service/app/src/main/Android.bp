@@ -1,0 +1,35 @@
+java_import {
+    name: "jackson",
+    jars: [
+        "libs/jackson-annotations-2.16.1.jar",
+        "libs/jackson-core-2.16.1.jar",
+        "libs/jackson-databind-2.16.1.jar",
+    ],
+    sdk_version: "current"
+}
+
+
+android_library_import {
+    name: "AndroidSerialPort",
+    aars: ["libs/AndroidSerialPort-1.5.2.aar"],
+    sdk_version: "current",
+}
+
+android_app {
+    name: "BioMaintenanceMode",
+
+    srcs: ["**/*.kt","**/*.java"],
+    certificate: "platform",
+    platform_apis: true,
+
+    static_libs: [
+       "AndroidSerialPort",
+       "androidx.core_core-ktx",
+       "jackson",
+    ],
+    optimize: {
+        enabled: false,
+    },
+
+    system_ext_specific: true,
+}
