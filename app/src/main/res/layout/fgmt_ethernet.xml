@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<TableLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="8dp"
+    android:stretchColumns="1,3">
+    <TableRow
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Connection Status: " />
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </TableRow>
+
+
+
+    <TableRow
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="MAC Address: " />
+        <TextView
+            android:id="@+id/mac_address"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </TableRow>
+
+
+    <TextView
+        android:id="@+id/tvMsg"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:textColor="@color/ic_enabled"
+        android:textColorHint="@color/ic_disabled"
+        android:textSize="40sp" />
+
+    <com.verifone.maintenance.factory.abs.CountDownButton
+        android:id="@+id/coundown_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textOn="Countdown[%d]"
+        android:background="@null"
+        android:textColor="@color/red"
+        android:textSize="@dimen/text_btn_confirm"
+        android:layout_margin="20dp"
+        android:enabled="false"
+        android:clickable="false"/>
+</TableLayout>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2019. All Rights Reserved.
+  ~ Last modified: 2019-07-05 11:17
+  ~ Author: Shawn.XiaFei
+  ~ Office email: shawn.xia@emdoor.com
+  ~ Personal email: Shawn.XiaFei@foxmail.com
+  ~ Personal blog: https://www.jianshu.com/u/22310adb59a8
+  ~ Company: Shenzhen Emdoor Holding Co., Ltd
+  ~ Copyright (c) Emdoor-Group.
+  -->
+
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/toolbar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/orange_dark"
+    android:gravity="center"
+    android:padding="16dp"
+    android:textColor="@color/white"
+    android:textSize="@dimen/text_btn_confirm" />

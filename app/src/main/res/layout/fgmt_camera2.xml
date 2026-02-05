@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2019. All Rights Reserved.
+  ~ Last modified: 2019-09-02 19:16
+  ~ Author: Shawn.XiaFei
+  ~ Office email: shawn.xia@emdoor.com
+  ~ Personal email: Shawn.XiaFei@foxmail.com
+  ~ Personal blog: https://www.jianshu.com/u/22310adb59a8
+  ~ Company: Shenzhen Emdoor Holding Co., Ltd
+  ~ Copyright (c) Emdoor-Group.
+  -->
+
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.verifone.maintenance.AutoFitTextureView
+        android:layout_gravity="center"
+        android:id="@+id/textureView"
+        android:layout_margin="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+    <ImageView
+        android:layout_gravity="center"
+        android:id="@+id/picView"
+        android:layout_margin="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <Button
+        android:id="@+id/btnCapture"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|bottom"
+        android:layout_margin="20dp"
+        android:padding="10dp"
+        android:text="Capture"/>
+
+    <TextView
+        android:id="@+id/tvMsg"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:textSize="@dimen/text_item_manu" />
+</FrameLayout>

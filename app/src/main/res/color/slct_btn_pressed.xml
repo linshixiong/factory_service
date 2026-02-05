@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2019. All Rights Reserved.
+  ~ 最后修改：2019-07-30 16:37
+  ~ 作者昵称：Shawn.XiaFei
+  ~ 办公邮箱：shawn.xia@emdoor.com
+  ~ 个人邮箱：Shawn.XiaFei@foxmail.com
+  ~ 个人博客：https://www.jianshu.com/u/22310adb59a8
+  ~ 任职单位：深圳市亿道控股有限公司
+  ~ Copyright (c) Emdoor-Group.
+  -->
+
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/ic_enabled" android:state_pressed="false" />
+    <item android:color="@color/ic_disabled" android:state_pressed="true" />
+</selector>

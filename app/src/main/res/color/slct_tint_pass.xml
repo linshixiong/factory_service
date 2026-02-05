@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ ***** Copyright © 2015-2020 Shawn.XiaFei *****
+  ~ Contact QQ: 930226956 (please include your information)
+  ~ Contact email: shawn.xiafei@foxmail.com
+  ~ WeChat subscription: Huihui's Rom Notes
+  ~ Blog link: https://www.jianshu.com/u/22310adb59a8
+  ~ Last modified: 2019-09-23 16:26
+  ~ *********** All Rights Reserved. ************
+  -->
+
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/black" android:state_checked="false" />
+    <item android:color="@color/green" android:state_checked="true" />
+</selector>

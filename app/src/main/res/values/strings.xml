@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Maintenance Mode</string>
+    <string name="maintenance_mode_active">Maintenance Mode Running</string>
+    <string name="maintenance_mode_inactive">Maintenance Mode</string>
+    <string name="btn_fail">Fail</string>
+    <string name="btn_pass">Pass</string>
+    <string name="btn_exit">Exit</string>
+    <string name="btn_auto">Auto Test</string>
+
+    <string name="wifi_mac_address">"MAC Address: "</string>
+    <string name="wifi_freq_support">"Supported Frequency: "</string>
+    <string name="wifi_curr_connect_title">"Current Connection: "</string>
+    <string name="wifi_current_connect" translatable="false">"%s  [%s]"</string>
+    <string name="wifi_test_target">"Test Target: "</string>
+    <string name="wifi_target_info" translatable="false">"%s [%d]"</string>
+    <string name="wifi_scan_num">"Nearby Hotspots: %d"</string>
+    <string name="wifi_target" formatted="false">"Expected Target\nName: %s\nSignal: %ddBm"</string>
+    <string name="info_none">None</string>
+</resources>

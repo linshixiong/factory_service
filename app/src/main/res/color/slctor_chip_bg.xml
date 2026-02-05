@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2019. All Rights Reserved.
+  ~ Last modified: 2019-06-20 14:55
+  ~ Author: Shawn.XiaFei
+  ~ Office email: shawn.xia@emdoor.com
+  ~ Personal email: Shawn.XiaFei@foxmail.com
+  ~ Personal blog: https://www.jianshu.com/u/22310adb59a8
+  ~ Company: Shenzhen Emdoor Holding Co., Ltd
+  ~ Copyright (c) Emdoor-Group.
+  -->
+
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@android:color/holo_green_light" android:state_checked="true" />
+    <item android:color="@android:color/transparent" android:state_checked="false"/>
+</selector>

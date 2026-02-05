@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ ***** Copyright © 2015-2019 Shawn.XiaFei *****
+  ~ Contact QQ: 930226956 (please include your information)
+  ~ Contact email: shawn.xiafei@foxmail.com
+  ~ WeChat subscription: Huihui's Rom Notes
+  ~ Blog link: https://www.jianshu.com/u/22310adb59a8
+  ~ Last modified: 2019-12-10 16:50
+  ~ *********** All Rights Reserved. ************
+  -->
+
+<CheckBox xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    android:background="@drawable/select_btn_bg"
+    android:clickable="false"
+    android:contextClickable="false"
+    android:linksClickable="false"
+    android:longClickable="false"
+    android:padding="8dp"
+    android:textSize="40sp" />

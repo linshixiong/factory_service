@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2019. All Rights Reserved.
+  ~ 最后修改：2019-09-24 18:10
+  ~ 作者昵称：Shawn.XiaFei
+  ~ 办公邮箱：shawn.xia@emdoor.com
+  ~ 个人邮箱：Shawn.XiaFei@foxmail.com
+  ~ 个人博客：https://www.jianshu.com/u/22310adb59a8
+  ~ 任职单位：深圳市亿道控股有限公司
+  ~ Copyright (c) Emdoor-Group.
+  -->
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:keepScreenOn="true"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/toolbarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/orange_dark"
+        android:orientation="horizontal">
+
+        <com.verifone.maintenance.factory.abs.CountDownButton
+            android:id="@+id/btnFail"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="2"
+            android:backgroundTint="@color/slct_bg_fail"
+            android:padding="8dp"
+            android:text="@string/btn_fail"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textOn="失败[%d]"
+            android:textSize="@dimen/text_btn_confirm" />
+
+        <include
+            android:id="@+id/toolbar"
+            layout="@layout/layout_toolbar"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="6" />
+
+        <com.verifone.maintenance.factory.abs.CountDownButton
+            android:id="@+id/btnPass"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="2"
+            android:backgroundTint="@color/slct_bg_pass"
+            android:padding="8dp"
+            android:text="@string/btn_pass"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textOn="通过[%d]"
+            android:textSize="@dimen/text_btn_confirm" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+</LinearLayout>
